@@ -197,8 +197,10 @@
         panel.replaceChildren(el("strong","",record[0]),el("p","",record[1]),...record[2].map(([label,href]) => link(label,href)));
         panel.hidden = false; scrollToSection("legacy-role");
       } else scrollToSection("role");
-    } else if (["huawei-reference","travel-fold","events-fold","application-downloads"].includes(id)) {
+    } else if (byId(id)?.matches(".brief-entry") || ["huawei-reference","travel-fold","events-fold","application-downloads"].includes(id)) {
       byId(id).open = true; scrollToSection(id);
+    } else if (["research-supplement","research-slides"].includes(id)) {
+      scrollToSection(id);
     }
   }
   window.addEventListener("hashchange", route);
