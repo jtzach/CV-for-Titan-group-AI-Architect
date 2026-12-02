@@ -11,6 +11,13 @@ window.INTERVIEW_MEDIA = {
   },
   videos: [
     {
+      title: "LLMs for Multi-Agent Path Finding",
+      context: "My presentation of the BMW collaboration on planning routes for multiple robots.",
+      url: "https://www.youtube.com/watch?v=pbYvVkHYmPo",
+      image: "assets/watch/pbYvVkHYmPo.jpg",
+      alt: "Original thumbnail from Ioannis Tzachristas’s BMW multi-agent path-finding video."
+    },
+    {
       title: "Predicting car retrofits at BMW",
       context: "Aina Vila Pons defends the TUM–BMW master’s thesis I supervised.",
       url: "https://www.youtube.com/watch?v=ERQTxU3a7ac",

@@ -6,39 +6,93 @@
   <meta name="description" content="Explore Ioannis Tzachristas’s AI research with BMW, Huawei and SIXT through original projects, papers and recordings.">
   <meta name="theme-color" content="#113c40">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='10' width='64' height='64' fill='%23113c40'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='white' font-family='Georgia' font-size='32'%3EIT%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="project-map.css"><link rel="stylesheet" href="supplement.css">
-  <script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-dates.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script>
+  <link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="project-map.css"><link rel="stylesheet" href="supplement.css"><link rel="stylesheet" href="interview.css">
+  <script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-dates.js"></script><script defer src="question-coverage.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script><script defer src="question-deck.js"></script><script defer src="question-talk.js"></script>
 </head>
 <body>
 <a class="skip-site" href="#main">Skip to content</a>
 <header class="sitebar"><div class="frame bar-inner">
   <a class="brand" href="#main" aria-label="Ioannis Tzachristas, introduction"><span class="monogram">IT</span><span>Ioannis Tzachristas</span></a>
-  <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#mapf">Case studies</a><a href="#videos">Videos</a><a href="#talk">Talk</a><a href="#research-supplement">Briefing</a><a href="#events">Archive</a></nav>
+  <nav aria-label="Main navigation"><a href="#agenda">Interview</a><a href="#integration-map">TITAN fit</a><a href="#questions">Questions</a><a href="#videos">Videos</a><a href="#resources">Resources</a></nav>
   <a class="nav-slides" href="downloads/TITAN-Interview.pdf">Slides <span>PDF</span></a>
 </div></header>
 <main id="main">
-<section class="hero-band"><div class="frame portrait-opening">
+<section class="hero-band" id="agenda"><div class="frame portrait-opening compact-hero">
   <div class="portrait-copy"><p class="kicker">TITAN Group · AI Architect interview</p>
-  <h1>Ioannis<br><em>Tzachristas</em></h1>
-  <p class="bioline">Lecturer and researcher at the Technical University of Munich</p>
-  <p class="intro-line">My NTUA thesis explored how a language model chooses and calls an API. I went on to supervise AI projects with BMW and Huawei and co-organize the SIXT Hackathon.</p>
-  <div class="primary-actions"><a class="solid-link" href="#projects">Explore my projects</a><a class="quiet-link" href="#talk">View the 15-minute talk</a></div></div>
-  <figure class="hero-photo"><a href="assets/hero.jpg" target="_blank" rel="noopener"><img src="assets/hero.jpg" alt="Ioannis explaining a geometry construction at Huawei’s research seminar in Munich" width="800" height="600" fetchpriority="high"></a><figcaption>Geometric reasoning seminar <span>Huawei · Munich</span></figcaption></figure>
+  <h1>Ioannis <em>Tzachristas</em></h1>
+  <p class="bioline">Lecturer and researcher · Technical University of Munich</p>
+  <div class="agenda-halves">
+    <a class="agenda-part" data-present="question" href="#present/rebrain"><small>10 min · Interview</small><strong>Present the eight questions <span aria-hidden="true">→</span></strong></a>
+    <a class="agenda-part demo-handoff" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener"><small>10 min · Live demonstration</small><strong>Open the MAPF Lab <span aria-hidden="true">↗</span></strong><span>Choose “Start demo” in the lab.</span></a>
+  </div></div>
+  <figure class="hero-photo"><a href="assets/rebrain.jpg" target="_blank" rel="noopener"><img src="assets/rebrain.jpg" alt="Ioannis with TITAN’s team at their Rebrain Greece stand in Munich" width="600" height="800" fetchpriority="high"></a><figcaption>Rebrain Greece · Munich<br>With the TITAN team</figcaption></figure>
 </div></section>
-<section class="section-block frame" id="projects" aria-labelledby="map-title">
+<section class="frame route-home" aria-labelledby="route-home-title"><div class="route-head"><h2 id="route-home-title">The interview in eight questions</h2><a class="quiet-link" href="#talk">Rehearse with the timer</a></div><div class="route-cards" id="route-cards"></div>
+  <div class="home-fit"><a href="#integration-map"><strong>How my work fits TITAN’s AI plan</strong><span>Explore the evidence from TITAN’s public reports →</span></a><a href="#fit-berkeley"><strong>UC Berkeley</strong><span>TITAN–CITRIS partnership · Potential collaboration with Prof. Costas Spanos →</span></a></div>
+</section>
+<section class="resource-shelf" id="resources" aria-labelledby="resources-title"><div class="frame"><h2 id="resources-title">Explore further</h2><nav aria-label="Supporting material"><a href="#questions">All questions</a><a href="#projects">Projects</a><a href="#mapf">Case studies</a><a href="#videos">Videos</a><a href="#role">Role &amp; application</a><a href="#research-supplement">Research supplement</a><a href="#events">Activities &amp; fieldwork</a></nav></div></section>
+<section class="fit-band" data-resource-panel id="integration-map" aria-labelledby="fit-heading"><div class="frame section-block">
+  <div class="heading-row"><div><p class="kicker">Based on TITAN’s public reports</p><h2 id="fit-heading">How my work fits TITAN’s AI plan</h2></div><a class="quiet-link" data-present="map" href="#present/titan-map">Present the map</a></div>
+  <div id="map-home"><div id="fit-workspace">
+    <div class="fit-diagram" aria-label="Choose a branch of the TITAN AI integration map">
+      <svg class="fit-wires" aria-hidden="true" focusable="false"></svg>
+      <div class="fit-hub"><span>TITAN</span><strong>Industrial AI</strong></div>
+      <button class="fit-branch" data-fit="production"><span>Production</span><small>Real-time optimization</small></button>
+      <button class="fit-branch" data-fit="logistics"><span>Logistics</span><small>Ready-mix dispatch</small></button>
+      <button class="fit-branch" data-fit="reliability"><span>Reliability</span><small>CemAI &amp; maintenance</small></button>
+      <button class="fit-branch" data-fit="inventory"><span>Inventory</span><small>Spare parts</small></button>
+      <button class="fit-branch" data-fit="governance"><span>Governance</span><small>Agent permissions</small></button>
+      <button class="fit-branch fit-research" data-fit="berkeley"><span>Digital twins</span><small>CITRIS · UC Berkeley</small></button>
+      <button class="fit-branch" data-fit="customer"><span>Customer apps</span><small>Digital orders</small></button>
+      <button class="fit-branch" data-fit="adoption"><span>Adoption</span><small>Business value</small></button>
+    </div>
+    <div id="fit-readout" class="fit-evidence" aria-live="polite"></div>
+    <p class="berkeley-callout"><span>Confirmed partnership</span> TITAN &amp; CITRIS at UC Berkeley <i aria-hidden="true"></i> <span>Potential collaboration</span> Ioannis &amp; Prof. Costas Spanos <a href="#fit-berkeley">Explore the idea</a></p>
+  </div></div>
+  <noscript><p>TITAN reports using real-time optimizers, predictive maintenance and Dynamic Logistics. My BMW work explored robot planning, and my Huawei research tested agent permissions. The <a href="#research-supplement">research supplement</a> links each company finding to its source.</p></noscript>
+</div></section>
+<section class="talk-band" data-resource-panel id="talk" aria-labelledby="talk-title"><div class="frame section-block">
+  <div class="heading-row"><div><p class="kicker">Interview presentation</p><h2 id="talk-title">The 10-minute interview</h2></div>
+    <div class="download-row"><a class="quiet-link" href="downloads/TITAN-Interview.pptx" download>PowerPoint</a><a class="quiet-link" href="downloads/TITAN-Interview.pdf">PDF</a></div></div>
+  <div class="talk-player"><div class="slide-stage"><a id="slide-open" href="downloads/TITAN-Interview.pdf#page=1" aria-label="Open the full-size slide in the PDF"><img id="slide-image" src="assets/questions/001.jpg" alt="Opening interview question" width="1360" height="765" loading="lazy"></a></div>
+  <div class="talk-panel"><label for="chapter-picker">Choose a timed question</label><select id="chapter-picker"></select>
+    <div class="chapter-readout"><span id="chapter-time"></span><h3 id="chapter-name">What would I bring to TITAN?</h3><p id="chapter-line"></p></div>
+    <div id="chapter-links" class="chapter-links"></div>
+    <div class="transport"><a class="solid-link" data-present="question" href="#talk">Present</a><button type="button" id="talk-back">Previous</button><button type="button" id="talk-next">Next</button></div>
+    <div class="rehearsal"><span id="talk-clock" aria-label="elapsed time">00:00</span><button type="button" id="talk-play">Start timer</button><button type="button" id="talk-reset">Reset</button></div>
+  </div></div>
+  <div class="talk-followup"><a class="quiet-link" href="#questions">Browse all questions</a><a class="quiet-link" href="#research-supplement">Research supplement</a><a class="quiet-link" href="#research-slides">Research appendix slides</a><a class="quiet-link demo-handoff" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener">Open the MAPF Lab and choose “Start demo” ↗</a></div>
+</div></section>
+<section data-resource-panel id="questions" class="question-browser frame"><div class="heading-row"><div><h3>Choose a question</h3></div><p class="aside-copy">Jump to a project, event or proposal.</p></div>
+    <div id="library-home"><div id="question-library">
+      <div class="question-filters"><label>Search questions<input type="search" id="question-search" placeholder="e.g. BMW, Athens, digital twins"></label><label>Show<select id="question-kind"><option value="">All questions</option><option value="route">Interview route</option><option value="project">Projects</option><option value="event">Events</option><option value="topic">Topics &amp; proposals</option></select></label></div>
+      <p class="q-count" id="question-count" aria-live="polite"></p><div id="question-results" class="q-results"></div><button id="questions-more" type="button" class="outline-button" hidden>Show more questions</button>
+    </div></div>
+</section>
+<dialog id="presentation-stage" aria-label="Interview presentation">
+  <div class="stage-shell">
+    <header class="stage-tools"><strong>AI Architect <span>/ TITAN</span></strong><div><button type="button" id="stage-overview">Questions</button><button type="button" id="stage-map">Fit map</button><button type="button" id="stage-fullscreen">Full screen</button><button type="button" id="stage-close">Exit</button></div></header>
+    <div id="stage-question" class="stage-question"></div>
+    <div id="stage-map-view" class="stage-subview" hidden><h2>Where does my work fit TITAN’s AI plan?</h2><div id="stage-map-slot"></div></div>
+    <div id="stage-overview-view" class="stage-subview" hidden><h2>Choose a question</h2><div id="stage-library-slot"></div></div>
+    <footer class="stage-footer"><span id="stage-status"></span><div><button type="button" id="stage-prev" aria-keyshortcuts="ArrowLeft">Previous</button><button id="stage-reveal" type="button" aria-keyshortcuts="Space">Show answer</button><button id="stage-next" type="button" aria-keyshortcuts="ArrowRight">Next</button><a id="stage-demo" class="demo-handoff stage-demo" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener" hidden>Open the MAPF Lab ↗ <small>Choose “Start demo” · 10 min</small></a></div></footer>
+  </div>
+</dialog>
+<section class="section-block frame" data-resource-panel id="projects" aria-labelledby="map-title">
   <div class="heading-row"><div><p class="kicker">Research portfolio</p><h2 id="map-title">Projects</h2></div>
   <p class="aside-copy">Explore by topic or follow the timeline. Each thumbnail opens the original work and its connections.</p></div>
   <div id="project-map"></div>
   <noscript><p>Browse my <a href="https://jtzach.github.io/">research profile</a> or open the featured BMW projects below.</p></noscript>
 </section>
-<section class="feature-band" id="mapf" aria-label="Featured architecture case studies">
+<section class="feature-band" data-resource-panel id="mapf" aria-label="Featured architecture case studies">
   <nav class="frame case-links" aria-label="Featured case studies"><a href="#mapf" id="choose-mapf" aria-current="true">BMW · Robot planning</a><a href="#arcadi" id="choose-arcadi">ARCADI · Agent security</a></nav>
 <div class="frame feature-layout" id="bmw-case">
   <div class="feature-copy"><p class="kicker">BMW · Multi-agent path finding</p><h2 id="mapf-title">Who moves first?</h2>
-  <p>My design used a language model to draft warehouse rules from BMW’s specifications. A person reviewed the rules before the route planner used them.</p>
-  <p>The published lab tests a second decision. The model suggests which robot to plan first, a classical algorithm builds routes, and an independent check flags conflicts.</p>
+  <p>In the related rulebook demonstration, a person reviews model-drafted warehouse rules before a planner uses them.</p>
+  <p>In our TUM–BMW study with Siyuan Xiao, the model suggests which robot to plan first. A classical planner generates routes and an independent check flags conflicts.</p>
+  <details class="case-transfer" id="demo-cues"><summary>The full 10-minute demo</summary><ol id="demo-steps"></ol><a class="quiet-link demo-handoff" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener">Open the MAPF Lab and choose “Start demo” ↗</a></details>
   <details class="case-transfer"><summary>How I’d apply this to TITAN logistics</summary><p>I would ask site operators to identify vehicle conflicts, review the routing rules with them, and replay past movements in simulation. Any physical trial would need its own site safety assessment and independent safeguards.</p></details>
-  <div class="feature-actions"><button type="button" class="solid-link feature-launch" id="mapf-inline" hidden>Run the MAPF Lab</button><a id="mapf-launch" class="quiet-link" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open in a new tab</a><a id="mapf-source" class="quiet-link" href="https://github.com/jtzach/LLMs4MAPF" target="_blank" rel="noopener">Project source</a></div></div>
+  <div class="feature-actions"><button type="button" class="solid-link feature-launch" id="mapf-inline" hidden>Run the MAPF Lab</button><a id="mapf-launch" class="quiet-link" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open in a new tab</a><a id="mapf-source" class="quiet-link" href="https://github.com/jtzach/LLMs4MAPF" target="_blank" rel="noopener">Project source</a><a class="source-qr" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" aria-label="Open the original MAPF simulation"><img src="assets/questions/mapf-qr.png" width="84" height="84" loading="lazy" alt="QR code for the original MAPF simulation"></a></div></div>
   <figure class="lab-figure"><a id="mapf-preview-link" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener" aria-label="Open the original BMW route-planning lab"><img id="mapf-preview" src="assets/warehouse.jpg" width="960" height="540" loading="lazy" alt="Warehouse routes in the BMW planning study"></a><figcaption>Original project interface</figcaption></figure>
 </div>
 <div class="frame feature-layout" id="arcadi" aria-labelledby="arcadi-title" hidden>
@@ -46,32 +100,22 @@
     <p>Aifen Sui and I designed ARCADI to fix the agent’s plan before it reads external content, track where data came from, and check what each tool or reply may receive.</p>
     <p>We compared five designs on eleven scenarios. We counted both policy violations and legitimate tasks that a safeguard blocked.</p>
     <details class="case-transfer"><summary>How I’d apply this to a TITAN agent</summary><p>For a maintenance assistant, I would grant access to approved work orders, check which fields may be shared, and test that the planner can still complete the review.</p></details>
-    <div class="feature-actions"><a class="solid-link feature-launch" href="https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf" target="_blank" rel="noopener">Read the poster paper</a><a class="quiet-link" href="https://github.com/jtzach/ARCADI#readme" target="_blank" rel="noopener">Benchmark repository</a></div>
+    <div class="feature-actions"><a class="solid-link feature-launch" href="https://drive.google.com/file/d/1Ovwb3OO-Vc99YyUhILmJCrvPEToIKTS6/view?usp=drivesdk" target="_blank" rel="noopener">Read the DIMVA paper</a><a class="quiet-link" href="https://github.com/jtzach/ARCADI#readme" target="_blank" rel="noopener">Benchmark repository</a><a class="quiet-link" href="https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_dimva2026-cybersecurity-llmsecurity-activity-7485122095681761280-JAUZ">Conference post</a><a class="source-qr" href="https://drive.google.com/file/d/1Ovwb3OO-Vc99YyUhILmJCrvPEToIKTS6/view?usp=drivesdk" aria-label="Open the DIMVA paper shared on LinkedIn"><img src="assets/questions/arcadi-qr.png" width="84" height="84" loading="lazy" alt="QR code for the DIMVA paper"></a></div>
   </div>
   <figure class="lab-figure case-portrait"><a href="assets/dimva.jpg" target="_blank" rel="noopener"><img src="assets/dimva.jpg" width="1152" height="1536" loading="lazy" alt="Ioannis discussing the ARCADI poster with a visitor at DIMVA"></a><figcaption>Presenting ARCADI at DIMVA · Chania, Greece</figcaption></figure>
 </div></section>
 <dialog id="mapf-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><strong id="dialog-title">BMW MAPF Lab</strong><a id="dialog-original" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open original</a><button type="button" id="close-mapf" autofocus>Close</button></div><div id="mapf-frame"></div></dialog>
-<section class="section-block frame" id="videos" aria-labelledby="videos-title">
-  <div class="heading-row"><div><p class="kicker">YouTube recordings</p><h2 id="videos-title">Talks &amp; presentations</h2></div></div>
+<section class="section-block frame" data-resource-panel id="videos" aria-labelledby="videos-title">
+  <div class="heading-row"><div><p class="kicker">Talks and demonstrations</p><h2 id="videos-title">Videos</h2></div></div>
   <div id="video-cards" class="video-cards"></div>
   <div id="tabular" class="paper-line"><div><p class="kicker">BMW · arXiv preprint</p><h3>LLMs on Tabular Data with Limited Semantics</h3><p>With Aina Vila Pons and Constantinos Antoniou, I compared language models and tree ensembles for predicting industrial car retrofits.</p></div>
   <div class="paper-links"><a class="quiet-link" href="https://arxiv.org/abs/2606.15314" target="_blank" rel="noopener">Read the original paper</a><a class="quiet-link" href="#project-retrofit">See it in the map</a></div></div>
 </section>
-<section class="talk-band" id="talk" aria-labelledby="talk-title"><div class="frame section-block">
-  <div class="heading-row"><div><p class="kicker">Interview presentation</p><h2 id="talk-title">The 15-minute talk</h2></div><div class="download-row"><a class="quiet-link" href="downloads/TITAN-Interview.pptx" download>PowerPoint</a><a class="quiet-link" href="downloads/TITAN-Interview.pdf">PDF</a></div></div>
-  <div class="talk-player"><div class="slide-stage"><a id="slide-open" href="downloads/TITAN-Interview.pdf#page=1" aria-label="Open the full-size slide in the PDF"><img id="slide-image" src="assets/slides/01.jpg" alt="Title slide" width="1280" height="720" loading="lazy"></a></div>
-  <div class="talk-panel"><label for="chapter-picker">Choose a chapter</label><select id="chapter-picker"></select>
-  <div class="chapter-readout"><span id="chapter-time"></span><h3 id="chapter-name">Opening</h3><p id="chapter-line"></p></div>
-  <div id="chapter-links" class="chapter-links"></div>
-  <div class="transport"><button type="button" id="talk-back">Previous</button><button type="button" id="talk-next">Next</button></div>
-  <div class="rehearsal"><span id="talk-clock" aria-label="elapsed time">00:00</span><button type="button" id="talk-play">Start timer</button><button type="button" id="talk-reset">Reset</button></div></div></div>
-  <div class="talk-followup"><a class="quiet-link" href="#research-supplement">Read the research supplement</a><a class="quiet-link" href="#research-slides">Browse the appendix slides</a></div>
-</div></section>
-<section class="section-block frame evidence-section" id="role" aria-labelledby="role-title"><div class="heading-row"><div><p class="kicker">TITAN · AI Architect</p><h2 id="role-title">Experience behind the role</h2></div><a class="quiet-link" href="https://careers-gcc-titanmaterials.icims.com/jobs/26586/ai-architect/job?mobile=true&amp;needsRedirect=false" target="_blank" rel="noopener">Job posting</a></div>
+<section class="section-block frame evidence-section" data-resource-panel id="role" aria-labelledby="role-title"><div class="heading-row"><div><p class="kicker">TITAN · AI Architect</p><h2 id="role-title">Experience behind the role</h2></div><a class="quiet-link" href="https://careers-gcc-titanmaterials.icims.com/jobs/26586/ai-architect/job?mobile=true&amp;needsRedirect=false" target="_blank" rel="noopener">Job posting</a></div>
   <div class="evidence-grid">
-    <article><a class="evidence-img" href="assets/bmw-visit.jpg"><img src="assets/bmw-visit.jpg" loading="lazy" width="800" height="451" alt="Ioannis during a visit to BMW Group"></a><h3>Industrial model evaluation</h3><p>Supervised two TUM–BMW projects on car retrofits and robot planning.</p><a class="quiet-link" href="#project-retrofit">Tabular-data study</a></article>
-    <article><a class="evidence-img" href="assets/huawei-talk.jpg"><img src="assets/huawei-talk.jpg" loading="lazy" width="800" height="450" alt="Ioannis giving a research talk at Huawei in Munich"></a><h3>Agent permissions</h3><p>My DIMVA research led to guardrails embedded in Huawei’s ecosystem.</p><a class="quiet-link" href="#arcadi">ARCADI case study</a></article>
-    <article><a class="evidence-img" href="assets/sixt-team.jpg"><img src="assets/sixt-team.jpg" loading="lazy" width="800" height="409" alt="Participants and organizers on stage at SIXT Academy"></a><h3>Team leadership &amp; data</h3><p>Co-organized the SIXT Hackathon and designed its enterprise data challenge.</p><a class="quiet-link" href="#project-sixt">Original challenge</a></article>
+    <article><a class="evidence-img" href="assets/bmw-supervision.jpg"><img src="assets/bmw-supervision.jpg" loading="lazy" width="800" height="450" alt="Aina Vila Pons presenting her BMW retrofit thesis at TUM"></a><h3>BMW retrofit forecasting</h3><p>I supervised Aina Vila Pons’s industrial master’s thesis on prototype vehicles.</p><a class="quiet-link" href="#project-retrofit">Tabular-data study</a></article>
+    <article><a class="evidence-img" href="assets/dimva.jpg"><img src="assets/dimva.jpg" loading="lazy" width="1152" height="1536" alt="Ioannis explaining the ARCADI poster at DIMVA in Chania"></a><h3>Agent permissions</h3><p>My DIMVA research led to guardrails embedded in Huawei’s ecosystem.</p><a class="quiet-link" href="#arcadi">ARCADI case study</a></article>
+    <article><a class="evidence-img" href="assets/sixt-team.jpg"><img src="assets/sixt-team.jpg" loading="lazy" width="800" height="409" alt="Participants and organizers on stage at SIXT Academy"></a><h3>Team leadership &amp; data</h3><p>Co-organized the SIXT Hackathon and designed its enterprise data challenge.</p><a class="quiet-link" href="#project-sixt">Original challenge</a><details class="sixt-photos" id="sixt-fieldwork"><summary>Photographs from SIXT Academy</summary><figure><a href="assets/sixt-stage.jpg"><img src="assets/sixt-stage.jpg" alt="SIXT Academy hackathon welcome sign in Pullach" loading="lazy"></a><figcaption>The event entrance</figcaption></figure><figure><a href="assets/sixt-portrait.jpg"><img src="assets/sixt-portrait.jpg" alt="Ioannis at the SIXT Hackathon welcome screen" loading="lazy"></a><figcaption>At the hackathon in Pullach</figcaption></figure></details></article>
   </div>
   <div id="titan-fit" class="paper-line pilot-brief"><div><p class="kicker">My proposed TITAN pilot</p><h3>Explain a spare-parts recommendation</h3>
     <p>TITAN already optimizes when to replenish each part. I would test a read-only assistant that shows a planner which stock movements and work orders support an existing recommendation. The planner would decide whether to act.</p>
@@ -87,7 +131,7 @@
   <details id="huawei-reference" class="record-fold reference-fold"><summary>Huawei’s employment reference <span>31 August 2026</span></summary>
     <figure><blockquote>“We value him as an excellent employee whom we would happily recommend at any time.”</blockquote><figcaption>Hu Zheng, Lab Director, and Anjana Anil Tharakan, HR Business Partner<br>Huawei Technologies Duesseldorf GmbH, Heisenberg Research Center</figcaption></figure></details>
 </section>
-<section class="brief-band" id="research-supplement" aria-labelledby="supplement-title"><div class="frame section-block">
+<section class="brief-band" data-resource-panel id="research-supplement" aria-labelledby="supplement-title"><div class="frame section-block">
   <div class="heading-row"><div><p class="kicker">TITAN research supplement</p><h2 id="supplement-title">Industrial AI at TITAN</h2></div>
     <p class="aside-copy">Where my work on routing, agent permissions and model evaluation could help plant teams build on the systems they already use.</p></div>
   <div class="brief-metrics" aria-label="TITAN’s reported 2025 figures">
@@ -148,19 +192,19 @@
       </ul></div>
     </details>
   </div>
-  <div class="brief-slides" id="research-slides" aria-labelledby="research-slides-title"><h3 id="research-slides-title">Research appendix slides</h3>
+  <div class="brief-slides" id="research-slides" aria-labelledby="research-slides-title"><div class="heading-row"><h3 id="research-slides-title">Research appendix slides</h3><div class="download-row"><a class="quiet-link" href="downloads/TITAN-Research-Edition.pdf">Research edition PDF</a><a class="quiet-link" href="downloads/TITAN-Research-Edition.pptx" download>PowerPoint</a></div></div>
     <div class="brief-slide-grid" id="brief-slide-grid">
-      <a href="downloads/TITAN-Interview.pdf#page=17"><img src="assets/slides/17.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">17</span> · Where TITAN already sees returns</a>
-      <a href="downloads/TITAN-Interview.pdf#page=18"><img src="assets/slides/18.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">18</span> · What BMW and Huawei taught me about control</a>
-      <a href="downloads/TITAN-Interview.pdf#page=19"><img src="assets/slides/19.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">19</span> · How I would test an assistant with limited data</a>
-      <a href="downloads/TITAN-Interview.pdf#page=20"><img src="assets/slides/20.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">20</span> · How I would use a cement plant digital twin</a>
-      <a href="downloads/TITAN-Interview.pdf#page=21"><img src="assets/slides/21.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">21</span> · A read-only assistant for spare-parts review</a>
-      <a href="downloads/TITAN-Interview.pdf#page=22"><img src="assets/slides/22.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">22</span> · What would justify a second plant?</a>
-      <a href="downloads/TITAN-Interview.pdf#page=23"><img src="assets/slides/23.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">23</span> · Four questions for the TITAN team</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=17"><img src="assets/slides/17.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">17</span> · Where TITAN already sees returns</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=18"><img src="assets/slides/18.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">18</span> · What BMW and Huawei taught me about control</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=19"><img src="assets/slides/19.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">19</span> · How I would test an assistant with limited data</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=20"><img src="assets/slides/20.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">20</span> · How I would use a cement plant digital twin</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=21"><img src="assets/slides/21.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">21</span> · A read-only assistant for spare-parts review</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=22"><img src="assets/slides/22.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">22</span> · What would justify a second plant?</a>
+      <a href="downloads/TITAN-Research-Edition.pdf#page=23"><img src="assets/slides/23.jpg" alt="" width="1280" height="720" loading="lazy"><span class="page-id">23</span> · Four questions for the TITAN team</a>
     </div>
   </div>
 </div></section>
-<section class="archive-band" id="events" aria-labelledby="events-title"><div class="frame section-block">
+<section class="archive-band" data-resource-panel id="events" aria-labelledby="events-title"><div class="frame section-block">
   <div class="heading-row"><div><p class="kicker">Beyond the papers</p><h2 id="events-title">Activities &amp; fieldwork</h2></div><a class="quiet-link" href="https://www.linkedin.com/in/ioannis-tzachristas-83a00522a/recent-activity/all/" target="_blank" rel="noopener">LinkedIn activity</a></div>
   <details id="events-fold" class="record-fold"><summary>Talks, competitions and collaborations <span id="archive-total"></span></summary>
     <div class="archive-tools"><label>Search activities<input type="search" id="event-query" placeholder="e.g. Huawei, Munich, Olympiad"></label><label>Source<select id="event-source"><option value="">All sources</option><option value="linkedin">LinkedIn posts</option></select></label></div>

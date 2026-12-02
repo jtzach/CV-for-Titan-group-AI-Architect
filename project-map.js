@@ -7,7 +7,7 @@
   const byId = new Map(projects.map(project => [project.id, project]));
   const byCluster = new Map(clusters.map(cluster => [cluster.id, cluster]));
   const partners = [...new Set(projects.flatMap(project => project.partners))].sort((a, b) => a.localeCompare(b));
-  const milestones = window.PROJECT_MILESTONES || {};
+  const updates = window.PROJECT_UPDATES;
   const svgNS = "http://www.w3.org/2000/svg";
   let view = location.hash === "#timeline" || (location.hash.startsWith("#project-") && history.state?.projectView === "timeline") ? "timeline" : "map";
 
@@ -108,8 +108,8 @@
       .map(word => synonym.get(word) || word);
   }
   const indexed = new Map(projects.map(project => {
-    const milestone = milestones[project.id];
-    const text = [project.title, project.fullTitle, project.short, byCluster.get(project.cluster)?.label, milestone?.date, milestone?.label, ...project.tags,
+    const update = updates[project.id];
+    const text = [project.title, project.fullTitle, project.short, byCluster.get(project.cluster)?.label, update.month, window.projectUpdateLabel(project.id), update.label, ...project.tags,
       ...project.partners, ...project.links.map(([label]) => label), ...(project.aliases || [])].join(" ");
     return [project.id, new Set(words(text))];
   }));
@@ -125,7 +125,7 @@
     link.href = "#project-" + project.id;
     link.dataset.project = project.id;
     link.setAttribute("aria-haspopup", "dialog");
-    link.setAttribute("aria-label", "Explore " + project.title);
+    link.setAttribute("aria-label", "Explore " + project.title + ". " + window.projectUpdateLabel(project.id));
     link.title = project.title;
     if (inDialog) {
       link.addEventListener("click", event => {
@@ -196,7 +196,9 @@
     const nodes = element("div", "pm-nodes");
     for (const project of list) {
       const node = projectLink(project);
-      node.append(thumbnail(project), element("span", "pm-node-title", project.title));
+      const month = element("small", "pm-time-record");
+      month.append(updateTime(project));
+      node.append(thumbnail(project), element("span", "pm-node-title", project.title), month);
       nodes.append(node);
     }
     const lines = document.createElementNS(svgNS, "svg");
@@ -207,29 +209,27 @@
   }
   const palette = ["#236958", "#a14b31", "#466a93", "#735574", "#83682e", "#526947"];
   const tones = new Map(clusters.map((c, i) => [c.id, palette[i % palette.length]]));
-  const fullDate = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
-  const monthDate = new Intl.DateTimeFormat("en-GB", {month:"long", year:"numeric", timeZone:"UTC"});
-  function displayDate(date) {
-    if (!date) return "";
-    if (date.length === 4) return date;
-    if (date.length === 7) return monthDate.format(new Date(date + "-01T00:00:00Z"));
-    return fullDate.format(new Date(date + "T00:00:00Z"));
+  function updateTime(project) {
+    const time = element("time", "", window.projectUpdateLabel(project.id));
+    time.dateTime = updates[project.id].month;
+    return time;
   }
-  function compareMilestones(a, b) {
-    const aParts = milestones[a.id]?.date?.split("-") || [];
-    const bParts = milestones[b.id]?.date?.split("-") || [];
+  function updateEvidence(project) {
+    const record = updates[project.id];
+    const source = element("a", "pm-date-source", record.label);
+    source.href = record.url;
+    source.target = "_blank";
+    source.rel = "noopener";
+    source.setAttribute("aria-label", record.label + ". " + project.title + ". " + window.projectUpdateLabel(project.id));
+    const info = element("div", "pm-time-record");
+    info.append(updateTime(project), source);
+    return info;
+  }
+  function compareUpdates(a, b) {
     const direction = order.select.value === "oldest" ? 1 : -1;
-    for (let i=0; i<3; i++) {
-      if (aParts[i] === bParts[i]) continue;
-      // Partial dates come after more precise dates in the same known period.
-      if (!aParts[i]) return 1;
-      if (!bParts[i]) return -1;
-      return direction * aParts[i].localeCompare(bParts[i]);
-    }
-    return a.title.localeCompare(b.title);
+    return direction * updates[a.id].month.localeCompare(updates[b.id].month) || a.title.localeCompare(b.title);
   }
   function timelineRow(project) {
-    const record = milestones[project.id];
     const row = element("li","pm-milestone");
     row.style.setProperty("--pm-tone", tones.get(project.cluster));
     const node = projectLink(project);
@@ -237,29 +237,16 @@
     const name = element("span","pm-time-name");
     name.append(element("strong", "", project.title), element("span", "", byCluster.get(project.cluster).label));
     node.append(thumbnail(project), name);
-    const info = element("div", "pm-time-record");
-    if (record?.date) {
-      const time = element("time", "", displayDate(record.date));
-      time.dateTime = record.date;
-      info.append(time);
-    }
-    if (record?.url) {
-      const source = element("a", "pm-date-source", record.label || "Milestone source");
-      source.href = record.url;
-      source.target = "_blank"; source.rel = "noopener";
-      source.setAttribute("aria-label", (record.label || "Milestone source") + " · " + project.title);
-      info.append(source);
-    } else if (record?.label) info.append(element("span", "", record.label));
-    row.append(node, info);
+    row.append(node, updateEvidence(project));
     return row;
   }
   function timelineYears(list) {
     const years = new Map();
-    for (const project of list.slice().sort(compareMilestones)) {
-      const year = milestones[project.id]?.date?.slice(0,4) || "Date unconfirmed";
+    for (const project of list.slice().sort(compareUpdates)) {
+      const year = updates[project.id].month.slice(0,4);
       if (!years.has(year)) {
         const group = element("section", "pm-year"), heading = element("h3", "pm-year-heading", year);
-        heading.id = "pm-year-" + (year === "Date unconfirmed" ? "undated" : year);
+        heading.id = "pm-year-" + year;
         group.setAttribute("aria-labelledby", heading.id);
         const entries = element("ol","pm-time-list");
         group.append(heading, entries);
@@ -347,7 +334,7 @@
       if (/^https?:/i.test(url)) {link.target = "_blank"; link.rel = "noopener";}
       sources.append(link);
     }
-    content.append(context, title, statement, sources);
+    content.append(context, title, updateEvidence(project), statement, sources);
     const cover = element("div", "pm-detail-cover");
     cover.append(thumbnail(project));
     const lead = element("div", "pm-detail-lead");
@@ -363,7 +350,7 @@
       for (const {other, why} of related) {
         const node = projectLink(other, true);
         const text = element("span", "pm-related-copy");
-        text.append(element("strong", "", other.title),element("span", "", why));
+        text.append(element("strong", "", other.title),element("span", "", why), updateTime(other));
         node.append(thumbnail(other), text);
         list.append(node);
       }

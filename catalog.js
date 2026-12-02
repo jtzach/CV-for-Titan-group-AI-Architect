@@ -57,7 +57,7 @@
       fullTitle:"Perses: Unlocking Privilege Escalation for Small LLMs via Extensible Heterogeneity",
       short:"I supervised the Huawei student project and co-authored its ACM AsiaCCS paper on security evaluation with compact models.",
       tags:["Security evaluation","Supervision"], partners:["Huawei"],
-      image:"assets/huawei-talk.jpg", alt:"Ioannis giving a research talk at Huawei in Munich",
+      image:"assets/projects/perses.webp", alt:"Title and author byline from the Perses paper at ACM AsiaCCS 2025",
       links:[doi("ACM AsiaCCS paper","10.1145/3708821.3736189"),["Accepted-paper record","https://asiaccs2025.hust.edu.vn/cycle-2-papers/"]], related:["arcadi"]
     }),
     project("api", "LLM agents with APIs", "agents", {

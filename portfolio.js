@@ -57,65 +57,8 @@
     card.setAttribute("aria-label","Watch on YouTube: " + item.title);
     byId("video-cards").append(card);
   }
-  const chapters = [
-    {id:"opening",name:"From my thesis to TITAN",start:0,line:"My NTUA thesis explored how an agent selects and calls an API. At Rebrain Greece in Munich, I discussed the AI Architect role with Niki Koutsiviti, TITAN’s Talent Management Manager.",links:[["NTUA thesis",sources.thesis],["Rebrain Greece photograph","assets/rebrain.jpg"]]},
-    {id:"olympiads",name:"Olympiads and coaching",start:45,line:"I won first prize at IMC 2021 and returned to Bulgaria in 2026 as TUM’s team leader.",links:[["Official IMC results",sources.imc]]},
-    {id:"huawei",name:"My work at Huawei",start:120,line:"I progressed from intern to doctoral researcher and supervised the LLM-driven vulnerability detection project published at ACM AsiaCCS.",links:[["AsiaCCS paper",sources.perses],["Huawei reference","#huawei-reference"]]},
-    {id:"agent-security",name:"ARCADI and agent permissions",start:210,line:"Aifen Sui and I tested whether an agent could keep its approved plan, protect restricted data and still finish the user’s task.",links:[["ARCADI case study","#arcadi"],["DIMVA poster paper",sources.arcadi]]},
-    {id:"bmw-retrofits",name:"BMW and tabular data",start:285,line:"In Aina Vila Pons’s retrofit study, tree ensembles were the strongest standalone models on the industrial tables.",links:[["Tabular-data preprint",sources.tabular],["Thesis defense",media.videos[0].url]]},
-    {id:"bmw-robotics",name:"BMW robot planning",start:375,line:"I designed a workflow for human review of model-drafted rules. In the published benchmark, we tested the model’s choice of robot planning order.",links:[["BMW case study","#mapf"],["Original MAPF Lab",sources.mapf]]},
-    {id:"sixt",name:"The SIXT Hackathon",start:465,line:"I co-organized the 2026 hackathon, designed the enterprise data challenge and coached the teams.",links:[["Original SIXT challenge",sources.sixt]]},
-    {id:"mathematics",name:"LLMs and mathematics",start:555,line:"I presented at ACL in San Diego. My Erdős #1040 preprint proposes a proof for the capacity-one case, which awaits independent verification.",links:[["ACL papers",sources.acl],["Erdős preprint",sources.erdos]]},
-    {id:"plant-pilot",name:"A proposed TITAN pilot",start:645,line:"I would build on TITAN’s spare-parts optimizer with a read-only assistant that explains an existing recommendation and cites the underlying records.",links:[["Pilot and company sources","#titan-fit"],["TITAN’s annual report",sources.titanReport]]},
-    {id:"adoption",name:"How to evaluate the pilot",start:765,line:"Plant planners would label past cases. I would test on held-back cases and measure source accuracy, permission errors, review time and cost.",links:[["Pilot evaluation","#titan-fit"]]}
-  ];
-  const stamp = s => String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(s % 60).padStart(2,"0");
-  const picker = byId("chapter-picker"), image = byId("slide-image");
-  let active = 0, elapsed = 0, began = 0, timer = null;
-  chapters.forEach(c => picker.add(new Option(stamp(c.start) + " · " + c.name, c.id)));
-  function showChapter(index) {
-    active = index;
-    const c = chapters[index], number = index + 1;
-    picker.value = c.id;
-    byId("chapter-time").textContent = stamp(c.start) + " – " + stamp(chapters[index+1]?.start || 900);
-    byId("chapter-name").textContent = c.name; byId("chapter-line").textContent = c.line;
-    image.src = "assets/talk/" + String(number).padStart(2,"0") + ".webp";
-    image.alt = "Presentation slide " + number + ", " + c.name;
-    byId("slide-open").href = "downloads/TITAN-Interview.pdf#page=" + number;
-    byId("chapter-links").replaceChildren(...c.links.map(([name,href]) => link(name,href)));
-    byId("talk-back").disabled = index === 0;
-    byId("talk-next").disabled = index === chapters.length-1;
-  }
-  function setClock(seconds) { elapsed = seconds; byId("talk-clock").textContent = stamp(elapsed); }
-  function stopTimer() {
-    clearInterval(timer); timer = null;
-    byId("talk-play").textContent = elapsed === 900 ? "Start again" : elapsed > 0 ? "Resume" : "Start timer";
-  }
-  function goToChapter(index) {
-    showChapter(index);
-    setClock(chapters[index].start);
-    if (timer !== null) began = Date.now() - elapsed * 1000;
-    else stopTimer();
-    const url = new URL(location.href); url.searchParams.delete("demo"); url.hash = "c-" + chapters[index].id; history.replaceState(null,"",url);
-  }
-  picker.addEventListener("change", () => goToChapter(picker.selectedIndex));
-  byId("talk-back").addEventListener("click", () => { if (active > 0) goToChapter(active-1); });
-  byId("talk-next").addEventListener("click", () => { if (active+1 < chapters.length) goToChapter(active+1); });
-  byId("talk-reset").addEventListener("click", () => { stopTimer(); goToChapter(0); });
-  byId("talk-play").addEventListener("click", () => {
-    if (timer !== null) { stopTimer(); return; }
-    if (elapsed === 900) goToChapter(0);
-    began = Date.now() - elapsed * 1000;
-    byId("talk-play").textContent = "Pause";
-    timer = setInterval(() => {
-      setClock(Math.min(900, Math.floor((Date.now() - began) / 1000)));
-      const index = chapters.reduce((best,c,i) => elapsed >= c.start ? i : best, 0);
-      if (index !== active) showChapter(index);
-      if (elapsed === 900) stopTimer();
-    },250);
-  });
-  showChapter(0);
   const archive = window.INTERVIEW_RESEARCH;
+  const projectQuestions = new Map(Object.entries(window.QUESTION_COVERAGE.projects).map(([id,q])=>[q,id]));
   const count = byId("event-status"), query = byId("event-query"), filter = byId("event-source");
   const eventLinks = event => {
     const rows = [];
@@ -135,7 +78,11 @@
     const target = byId("short-events"); target.replaceChildren();
     for (const row of rows.slice(0,limit)) {
       const item = el("article","archive-item"), info = el("div"), refs = el("div","record-links");
-      info.append(el("h3","",row.title),el("p","", [row.date,row.place].filter(Boolean).join(" · ")));
+      const questionIds = window.QUESTION_COVERAGE.events[archive.events.indexOf(row)+1] || [];
+      const projectId = questionIds.length === 1 && projectQuestions.get(questionIds[0]);
+      const date = projectId ? (window.projectUpdateLabel?.(projectId)||"") : row.date;
+      info.append(el("h3","",row.title),el("p","", [date,row.place].filter(Boolean).join(" · ")));
+      for (const [i,id] of questionIds.entries()) refs.append(link(questionIds.length>1 ? "Question "+(i+1) : "Interview question","#q-"+id));
       for (const [label,href] of eventLinks(row)) refs.append(link(label,href));
       item.append(info,refs); target.append(item);
     }
@@ -187,17 +134,14 @@
       return;
     }
     byId("legacy-role").hidden = true;
-    if (id.startsWith("c-")) {
-      const index = chapters.findIndex(c => "c-" + c.id === id);
-      if (index >= 0) { showChapter(index); setClock(chapters[index].start); if (timer !== null) began = Date.now()-elapsed*1000; scrollToSection("talk"); }
-    } else if (id.startsWith("role-")) {
+    if (id.startsWith("role-")) {
       const record = priorRoles[id.slice(5)];
       if (record) {
         const panel = byId("legacy-role");
         panel.replaceChildren(el("strong","",record[0]),el("p","",record[1]),...record[2].map(([label,href]) => link(label,href)));
         panel.hidden = false; scrollToSection("legacy-role");
       } else scrollToSection("role");
-    } else if (byId(id)?.matches(".brief-entry") || ["huawei-reference","travel-fold","events-fold","application-downloads"].includes(id)) {
+    } else if (byId(id)?.matches(".brief-entry") || ["huawei-reference","travel-fold","events-fold","application-downloads","sixt-fieldwork"].includes(id)) {
       byId(id).open = true; scrollToSection(id);
     } else if (["research-supplement","research-slides"].includes(id)) {
       scrollToSection(id);

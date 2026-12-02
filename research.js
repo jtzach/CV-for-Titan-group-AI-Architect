@@ -194,8 +194,8 @@ window.INTERVIEW_RESEARCH = {
         "url": "https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_happy-to-have-had-my-proposal-selected-for-ugcPost-7477852762630868992-Umtn/",
         "title": "My LinkedIn post"
       },
-      "photo": "atrium.jpg",
-      "photoAlt": "Ioannis presenting his VirtueMap research in Athens",
+      "photo": "projects/virtue.webp",
+      "photoAlt": "The original VirtueMap questionnaire developed during the Athens research visit",
       "role": "r16"
     },
     {
