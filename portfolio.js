@@ -49,14 +49,38 @@
     byId("close-mapf").addEventListener("click", () => modal.close());
     modal.addEventListener("close", () => { byId("mapf-frame").replaceChildren(); launch.focus({preventScroll:true}); });
   }
-  for (const item of media.videos) {
-    const card = link("", item.url, "video-card"), cover = el("span","video-cover");
-    const picture = el("img"); Object.assign(picture, {src:item.image, alt:item.alt, width:640, height:360, loading:"lazy"});
-    const play = el("span","play-mark"); play.setAttribute("aria-hidden","true"); cover.append(picture,play);
-    card.append(cover, el("h3", "", item.title), el("p", "",item.context));
-    card.setAttribute("aria-label","Watch on YouTube: " + item.title);
-    byId("video-cards").append(card);
+  const screen = byId("video-screen"), choices = byId("video-cards");
+  let selectedVideo = 0;
+  function chooseVideo(index) {
+    selectedVideo = index;
+    const item = media.videos[index], id = new URL(item.url).searchParams.get("v");
+    const poster = el("button","video-poster"), picture = el("img"), play = el("span","play-mark");
+    poster.type = "button"; poster.setAttribute("aria-label","Play " + item.title);
+    Object.assign(picture,{src:item.image, alt:item.alt, width:1280, height:720, loading:"lazy"});
+    play.setAttribute("aria-hidden","true");poster.append(picture,play);
+    poster.addEventListener("click",()=>{
+      const frame=el("iframe");frame.title=item.title;frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;
+      frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";
+      screen.replaceChildren(frame);frame.focus();
+    });
+    screen.replaceChildren(poster);byId("video-name").textContent=item.title;byId("video-context").textContent=item.context;byId("video-youtube").href=item.url;
+    for (const choice of choices.children) choice.setAttribute("aria-pressed",String(Number(choice.dataset.index)===index));
   }
+  media.videos.forEach((item,index)=>{
+    const choice=el("button","video-choice"),pic=el("img");
+    choice.type="button";choice.dataset.index=index;choice.setAttribute("aria-controls","video-screen");
+    Object.assign(pic,{src:item.image,alt:"",width:240,height:135,loading:"lazy"});
+    choice.append(pic,el("span","",item.title));choice.onclick=()=>chooseVideo(index);
+    choice.onkeydown=event=>{
+      let next=index;
+      if(event.key==="ArrowLeft")next=Math.max(0,index-1);
+      else if(event.key==="ArrowRight")next=Math.min(media.videos.length-1,index+1);
+      else if(event.key==="Home")next=0;else if(event.key==="End")next=media.videos.length-1;else return;
+      event.preventDefault();chooseVideo(next);choices.children[next].focus();
+    };
+    choices.append(choice);
+  });
+  chooseVideo(0);
   const archive = window.INTERVIEW_RESEARCH;
   const projectQuestions = new Map(Object.entries(window.QUESTION_COVERAGE.projects).map(([id,q])=>[q,id]));
   const count = byId("event-status"), query = byId("event-query"), filter = byId("event-source");
@@ -109,6 +133,7 @@
   function scrollToSection(id) { requestAnimationFrame(() => byId(id)?.scrollIntoView({block:"start"})); }
   function route() {
     const url = new URL(location.href), id = url.hash.slice(1), oldDemo = url.searchParams.get("demo");
+    if (id!=="videos"&&id!=="tabular"&&screen.querySelector("iframe"))chooseVideo(selectedVideo);
     if (id === "timeline") scrollToSection("projects");
     if (id === "arcadi" || id === "mapf") {
       const arcadi = id === "arcadi";

@@ -196,8 +196,8 @@
     const nodes = element("div", "pm-nodes");
     for (const project of list) {
       const node = projectLink(project);
-      const month = element("small", "pm-time-record");
-      month.append(updateTime(project));
+      const month = element("small", "pm-related-copy");
+      month.append(compactUpdate(project));
       node.append(thumbnail(project), element("span", "pm-node-title", project.title), month);
       nodes.append(node);
     }
@@ -213,6 +213,11 @@
     const time = element("time", "", window.projectUpdateLabel(project.id));
     time.dateTime = updates[project.id].month;
     return time;
+  }
+  function compactUpdate(project) {
+    const text = element("span");
+    text.append(updateTime(project));
+    return text;
   }
   function updateEvidence(project) {
     const record = updates[project.id];
@@ -350,7 +355,7 @@
       for (const {other, why} of related) {
         const node = projectLink(other, true);
         const text = element("span", "pm-related-copy");
-        text.append(element("strong", "", other.title),element("span", "", why), updateTime(other));
+        text.append(element("strong", "", other.title),element("span", "", why), compactUpdate(other));
         node.append(thumbnail(other), text);
         list.append(node);
       }

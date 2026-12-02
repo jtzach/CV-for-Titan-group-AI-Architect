@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#113c40">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='10' width='64' height='64' fill='%23113c40'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='white' font-family='Georgia' font-size='32'%3EIT%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="project-map.css"><link rel="stylesheet" href="supplement.css"><link rel="stylesheet" href="interview.css">
-  <script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-dates.js"></script><script defer src="question-coverage.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script><script defer src="question-deck.js"></script><script defer src="question-talk.js"></script>
+  <script defer src="photo-details.js"></script><script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-dates.js"></script><script defer src="question-coverage.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script><script defer src="question-deck.js"></script><script defer src="question-talk.js"></script>
 </head>
 <body>
 <a class="skip-site" href="#main">Skip to content</a>
@@ -78,6 +78,7 @@
     <footer class="stage-footer"><span id="stage-status"></span><div><button type="button" id="stage-prev" aria-keyshortcuts="ArrowLeft">Previous</button><button id="stage-reveal" type="button" aria-keyshortcuts="Space">Show answer</button><button id="stage-next" type="button" aria-keyshortcuts="ArrowRight">Next</button><a id="stage-demo" class="demo-handoff stage-demo" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener" hidden>Open the MAPF Lab ↗ <small>Choose “Start demo” · 10 min</small></a></div></footer>
   </div>
 </dialog>
+<dialog id="photo-viewer" aria-label="Expanded presentation image"><div class="photo-viewer-shell"><header><a id="photo-original" target="_blank" rel="noopener">Open source image ↗</a><button type="button" id="photo-close" autofocus>Back to question</button></header><figure><img id="photo-original-image" alt=""><figcaption id="photo-original-caption"></figcaption></figure></div></dialog>
 <section class="section-block frame" data-resource-panel id="projects" aria-labelledby="map-title">
   <div class="heading-row"><div><p class="kicker">Research portfolio</p><h2 id="map-title">Projects</h2></div>
   <p class="aside-copy">Explore by topic or follow the timeline. Each thumbnail opens the original work and its connections.</p></div>
@@ -107,7 +108,11 @@
 <dialog id="mapf-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><strong id="dialog-title">BMW MAPF Lab</strong><a id="dialog-original" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open original</a><button type="button" id="close-mapf" autofocus>Close</button></div><div id="mapf-frame"></div></dialog>
 <section class="section-block frame" data-resource-panel id="videos" aria-labelledby="videos-title">
   <div class="heading-row"><div><p class="kicker">Talks and demonstrations</p><h2 id="videos-title">Videos</h2></div></div>
-  <div id="video-cards" class="video-cards"></div>
+  <div class="video-theatre">
+    <div id="video-screen" class="video-screen" role="region" aria-label="Selected recording"></div>
+    <div class="video-description"><div aria-live="polite"><h3 id="video-name"></h3><p id="video-context"></p></div><a id="video-youtube" class="quiet-link" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+    <div id="video-cards" class="video-strip" role="group" aria-label="Choose a recording"></div>
+  </div>
   <div id="tabular" class="paper-line"><div><p class="kicker">BMW · arXiv preprint</p><h3>LLMs on Tabular Data with Limited Semantics</h3><p>With Aina Vila Pons and Constantinos Antoniou, I compared language models and tree ensembles for predicting industrial car retrofits.</p></div>
   <div class="paper-links"><a class="quiet-link" href="https://arxiv.org/abs/2606.15314" target="_blank" rel="noopener">Read the original paper</a><a class="quiet-link" href="#project-retrofit">See it in the map</a></div></div>
 </section>

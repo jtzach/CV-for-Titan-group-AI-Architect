@@ -1,0 +1,23 @@
+window.PHOTO_DETAILS = {
+  "assets/projects/api.webp": "assets/project-details/api.webp",
+  "assets/projects/sparse.webp": "assets/project-details/sparse.webp",
+  "assets/projects/noem.webp": "assets/project-details/noem.webp",
+  "assets/projects/retrofit.webp": "assets/project-details/retrofit.webp",
+  "assets/projects/certified-geometry.webp": "assets/project-details/certified-geometry.webp",
+  "assets/projects/discovery.webp": "assets/project-details/discovery.webp",
+  "assets/projects/math.webp": "assets/project-details/math.webp",
+  "assets/projects/sensor.webp": "assets/project-details/sensor.webp",
+  "assets/projects/mobility.webp": "assets/project-details/mobility.webp",
+  "assets/projects/guided-surveys.webp": "assets/project-details/guided-surveys.webp",
+  "assets/projects/management.webp": "assets/project-details/management.webp",
+  "assets/projects/air.webp": "assets/project-details/air.webp",
+  "assets/projects/bikeshare.webp": "assets/project-details/bikeshare.webp",
+  "assets/projects/matsim.webp": "assets/project-details/matsim.webp",
+  "assets/projects/rhyme.webp": "assets/project-details/rhyme.webp",
+  "assets/projects/virtue.webp": "assets/project-details/virtue.webp",
+  "assets/projects/optimization.webp": "assets/project-details/optimization.webp",
+  "assets/projects/probability.webp": "assets/project-details/probability.webp",
+  "assets/projects/puzzle.webp": "assets/project-details/puzzle.webp",
+  "assets/projects/combinatorics.webp": "assets/project-details/combinatorics.webp",
+  "assets/projects/condroute.webp": "assets/project-details/condroute.webp"
+};

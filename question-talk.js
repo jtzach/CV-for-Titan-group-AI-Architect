@@ -140,7 +140,7 @@
   }
   function step(delta){const next=queue[queue.indexOf(current)+delta];if(next){change(next);setHash((dlg.open?"present/":"q-")+next.id);}}
   function renderQuestion() {
-    const p=current,pic=sourceImage(p),slot=$("stage-question"),copy=make("div","stage-copy");
+    const p=current,basePic=sourceImage(p),pic=window.PHOTO_DETAILS?.[basePic]||basePic,slot=$("stage-question"),copy=make("div","stage-copy");
     slot.classList.toggle("question-only",!pic);
     copy.append(make("p","stage-topic",[topic(p),update(p)].filter(Boolean).join(" · ")),make("h2","",p.question));
     const answer=make("p","stage-answer",p.answer);answer.hidden=!ready;copy.append(answer);
@@ -161,7 +161,16 @@
       copy.append(bridge);
     }
     copy.append(sources);slot.replaceChildren(copy);
-    if(pic){const f=make("figure","stage-photo"),img=make("img");img.src=pic;img.alt=p.caption||topic(p);const a=anchor("",pic);a.target="_blank";a.rel="noopener";a.append(img);f.append(a);if(p.caption)f.append(make("figcaption","",p.id==="rebrain"?"At Rebrain Greece in Munich, I discussed the role with TITAN’s Talent Management Manager, Niki Koutsiviti.":p.caption));slot.append(f);}
+    if(pic){
+      const f=make("figure","stage-photo"),img=make("img"),expand=make("button","stage-expand");
+      const caption=p.id==="rebrain"?"At Rebrain Greece in Munich, I discussed the role with TITAN’s Talent Management Manager, Niki Koutsiviti.":p.caption;
+      img.src=pic;img.alt=p.caption||topic(p);expand.type="button";expand.setAttribute("aria-label","Expand image: "+(p.caption||topic(p)));
+      expand.append(img,make("span","","Expand image ⤢"));expand.onclick=()=>{
+        $("photo-original-image").src=pic;$("photo-original-image").alt=img.alt;$("photo-original-caption").textContent=caption||"";
+        $("photo-original").href=pic;$("photo-viewer").showModal();$("photo-close").focus({preventScroll:true});
+      };
+      f.append(expand);if(caption)f.append(make("figcaption","",caption));slot.append(f);
+    }
     $("stage-reveal").textContent=ready?"Hide answer":"Show answer";$("stage-reveal").setAttribute("aria-expanded",String(ready));
   }
   function showMode(next) {
@@ -183,10 +192,20 @@
     if(!dlg.open){returnTo=opener||document.activeElement;closeTarget=next==="map"?"#integration-map":"#q-"+current.id;dlg.showModal();}
     showMode(next);
   }
-  function leave() {if(dlg.open)dlg.close();}
-  dlg.addEventListener("close",()=>{home();requestAnimationFrame(drawWires);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-    const hash=location.hash;if(hash.startsWith("#present/")){const dest=closeTarget==="#integration-map"?closeTarget:"#q-"+current.id;setHash(dest);scroll(dest==="#integration-map"?"integration-map":"talk");}
-    returnTo?.focus?.({preventScroll:true});});
+  function leave() {
+    if(!dlg.open)return;
+    if($("photo-viewer").open)$("photo-viewer").close();
+    dlg.close();home();requestAnimationFrame(drawWires);
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    if(location.hash.startsWith("#present/")){
+      const dest=closeTarget==="#integration-map"?closeTarget:"#q-"+current.id;
+      setHash(dest);scroll(dest==="#integration-map"?"integration-map":"talk");
+    }
+    returnTo?.focus?.({preventScroll:true});
+  }
+  $("photo-close").onclick=()=>$("photo-viewer").close();
+  $("photo-viewer").addEventListener("close",()=>{if(dlg.open)document.querySelector(".stage-expand")?.focus({preventScroll:true});});
+  dlg.addEventListener("cancel",event=>{event.preventDefault();leave();});
   function reveal(){if(mode==="map"){selectBranch(fitOrder[(fitOrder.indexOf(branch)+1)%fitOrder.length]);}else if(mode==="question"){ready=!ready;renderQuestion();}}
   function startPlay(){if(running){pause();return;}queue=core;if(!Number.isFinite(current.start)||elapsed>=routeSeconds)change(core[0]);began=Date.now()-elapsed*1000;$("talk-play").textContent="Pause";running=setInterval(()=>{const t=Math.min(routeSeconds,Math.floor((Date.now()-began)/1000)),p=core.findLast(c=>c.start<=t);setTime(t);if(p&&p!==current){change(p,{moveClock:false});setHash((dlg.open?"present/":"q-")+p.id);}if(t===routeSeconds)pause();},200);}
   const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -201,7 +220,15 @@
     $("question-count").textContent=all.length?Math.min(all.length,pageLimit)+" of "+all.length+" questions":"No matching questions.";$("questions-more").hidden=pageLimit>=all.length;}
   function choose(p,stage=false,fromLibrary=false){if(!p)return;queue=fromLibrary?filtered():Number.isFinite(p.start)?core:pages;if(!queue.includes(p))queue=pages;
     change(p);setHash((stage?"present/":"q-")+p.id,"pushState");if(stage)openStage(p.id==="titan-map"?"map":"question");else scroll("talk");}
-  function route(){const hash=location.hash.slice(1);showPanel(hash);if(hash.startsWith("present/")){const p=byId.get(hash.slice(8));if(p){queue=Number.isFinite(p.start)?core:pages;change(p);openStage(p.id==="titan-map"?"map":"question");}return;}
+  function route(){const hash=location.hash.slice(1);showPanel(hash);if(hash.startsWith("present/")){
+    const id=hash.slice(8),index=window.QUESTION_DECK.pages.find(p=>p.kind==="index"&&p.id===id);
+    if(index){
+      $("question-kind").value="";$("question-search").value="";queue=pages;
+      pageLimit=Math.max(9,...index.items.map(q=>pages.findIndex(p=>p.id===q)+1));
+      const first=byId.get(index.items[0]);change(first);openStage("overview");
+      requestAnimationFrame(()=>$("question-results").querySelector('[data-q="'+first.id+'"]')?.focus());return;
+    }
+    const p=byId.get(id);if(p){queue=Number.isFinite(p.start)?core:pages;change(p);openStage(p.id==="titan-map"?"map":"question");}return;}
     if(hash.startsWith("q-")||hash.startsWith("c-")){const p=byId.get(hash.startsWith("q-")?hash.slice(2):legacy[hash.slice(2)]);if(p){if(dlg.open)leave();queue=Number.isFinite(p.start)?core:pages;change(p);scroll("talk");}return;}
     if(hash.startsWith("fit-")&&fits[hash.slice(4)]){selectBranch(hash.slice(4));scroll("integration-map");}
     else if($(hash)&&($(hash).matches("[data-resource-panel]")||$(hash).closest("[data-resource-panel]"))){requestAnimationFrame(()=>$(hash).scrollIntoView({block:"start"}));}
