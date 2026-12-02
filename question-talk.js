@@ -9,7 +9,7 @@
   }
   const pages=window.QUESTION_DECK.pages.filter(p=>p.kind!=="index");
   const core=pages.filter(p=>Number.isFinite(p.start)).sort((a,b)=>a.start-b.start);
-  const routeSeconds=core.at(-1).end,routeMinutes=Math.round(routeSeconds/60);
+  const routeSeconds=core.at(-1).end;
   const demo=window.QUESTION_DECK.demo||{duration:600,url:"https://jtzach.github.io/LLMs4MAPF/"};
   const panels=[...document.querySelectorAll("[data-resource-panel]")];
   document.documentElement.classList.add("resource-browser");
@@ -34,48 +34,60 @@
   const isEvent=p=>events.has(p.id)||p.kind==="event";
   const topic=p=>p.label||p.topic;
   const update=p=>isProject(p)?window.projectUpdateLabel?.(projects.get(p.id))||"":"";
+  const spokenAnswers={
+    rebrain:"In our BMW robot study, we could replay a route and see exactly where two robots would collide. I’d want a planner at TITAN to be able to check an AI recommendation just as easily.",
+    "titan-map":"Your plants already use real-time optimizers. I’d ask the people using them which recommendations they still spend time checking by hand.",
+    mapf:"I supervised Siyuan Xiao’s routing project with BMW. The model suggested which robot to plan first. A separate planner found the routes, and we checked them for collisions.",
+    retrofit:"I supervised Aina Vila Pons’s master’s thesis. In the paper we wrote with Constantinos Antoniou, tree ensembles were our strongest standalone models on BMW’s prototype retrofit records.",
+    arcadi:"Suppose I ask an assistant to read a work order and it tries to change it. In ARCADI, Aifen Sui and I put that permission check outside the language model.",
+    sixt:"I co-organized the SIXT–TUM hackathon. For my challenge, teams answered 200 business questions using 25 linked tables.",
+    berkeley:"What happens if a kiln sensor gives an unreliable reading? I’d like to explore with Professor Costas Spanos whether a digital twin could help us test when an assistant should hold back a recommendation.",
+    pilot:"I’d take one recommendation to reorder a part and see whether a read-only assistant could find the stock record and work order behind it. The planner could check both and decide whether to place the order.",
+    "event-bmw-visit":"These photos are from my visit to BMW in Munich."
+  };
+  const answerFor=p=>spokenAnswers[p.id]||p.answer;
   const svgNS="http://www.w3.org/2000/svg";
   const report="https://www.titanmaterials.com/wp-content/uploads/2026/04/Integrated-Annual-Report-2025_EN.pdf#page=";
   const fits={
     production:[
       ["More than 80% of cement production assets used real-time optimizers at the end of 2025.","Annual report · p. 40",report+"42"],
-      ["At BMW, I supervised Aina Vila Pons’s comparison of tree models and LLMs on prototype retrofit records.","Aina’s paper","https://arxiv.org/abs/2606.15314"],
-      ["Keep the current optimizer as the baseline. Test any new model against operators’ quality and energy targets.","Question on model choice","#q-retrofit"]
+      ["How Aina Vila Pons and I compared models on BMW’s retrofit records.","Figure 2 · BMW paper","https://arxiv.org/pdf/2606.15314#page=4","assets/project-details/retrofit.webp","Published diagram comparing tree models, language models and forecasting methods on BMW retrofit data."],
+      ["I’d compare one shift’s energy use and cement quality with an operator.","Model choice at BMW","#q-retrofit"]
     ],
     logistics:[
       ["Dynamic Logistics schedules ready-mix deliveries around disruptions such as weather and traffic.","Titan America filing","https://ir.titanamerica.com/financials/sec-filings/content/0001193125-25-013885/d833037df1a.htm"],
-      ["In BMW MAPF, a model proposed robot priorities, a classical planner built routes and an independent check flagged conflicts.","Original MAPF simulation","https://jtzach.github.io/LLMs4MAPF/#chapter-5"],
-      ["Replay a delivery disruption with a dispatcher. Compare on-time deliveries, cost and constraint violations.","Question on routing","#q-mapf"]
+      ["Four robots at one junction in the BMW project I supervised with Siyuan Xiao.","Open the MAPF Lab","https://jtzach.github.io/LLMs4MAPF/#chapter-5","assets/watch/mapf-lab.jpg","Four robot positions and their routes in the original MAPF Lab cross-aisle scenario."],
+      ["I’d replay one late delivery with a dispatcher. Could another schedule have worked?","Robot routing at BMW","#q-mapf"]
     ],
     reliability:[
       ["TITAN reports over €15 million in annual predictive-maintenance benefit. CemAI also serves other producers.","Annual report · pp. 27, 186",report+"29"],
-      ["In industrial retrofit forecasting, I compared methods against historical outcomes on two linked operational systems.","BMW study","https://arxiv.org/abs/2606.15314"],
-      ["Ask maintenance staff which missed failures or false alarms matter most. Test alerts on held-out equipment records.","Question on evaluation","#q-retrofit"]
+      ["How we linked BMW prototype registrations to workshop visits.","Figure 1 · BMW paper","https://arxiv.org/pdf/2606.15314#page=2","assets/fit-retrofit-planning.webp","The BMW study links prototype registrations and workshop visits to retrofit occurrence, type, duration and workload."],
+      ["I’d review two alarms with a maintenance engineer. Which one deserved a callout?","How we checked predictions","#q-retrofit"]
     ],
     inventory:[
       ["TITAN uses analytics for cement spare-parts inventory, alongside sales forecasts and network optimization.","Annual report · p. 187",report+"189"],
-      ["My NTUA thesis studied how an agent selects an API and constructs its arguments.","NTUA thesis","https://doi.org/10.26240/heal.ntua.28317"],
-      ["Show a planner the stock movements and work orders behind an existing recommendation. The planner makes the decision.","Proposed pilot","#q-pilot"]
+      ["How the agent in my NTUA thesis picked an API and built the call.","Figure 2.1 · My thesis","https://arxiv.org/pdf/2412.13233#page=61","assets/project-details/api.webp","Original thesis diagram showing domain selection, API selection, call generation and access control."],
+      ["I’d trace one reorder recommendation back to the stock record and work order.","Proposed pilot","#q-pilot"]
     ],
     governance:[
       ["TITAN’s Trustworthy AI framework covers approved tools, privacy reviews, audits and exceptions.","Annual report · p. 185",report+"187"],
-      ["At DIMVA, I presented ARCADI. Its benchmark measures policy violations and legitimate work that a safeguard blocks.","Original DIMVA paper","https://drive.google.com/file/d/1Ovwb3OO-Vc99YyUhILmJCrvPEToIKTS6/view?usp=drivesdk"],
-      ["Authorize retrieval by site and role. Record policy decisions and ask a person to approve any future change to a work order.","Question on permissions","#q-arcadi"]
+      ["Where Aifen Sui and I put the permission check in ARCADI.","Figure 2 · Our DIMVA paper","https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf#page=3","assets/arcadi-fig2.webp","ARCADI architecture showing separate planning and data flows, the policy engine, and checks before tools and outputs."],
+      ["I’d give the assistant read access. Changing a work order would need approval.","Who can change a work order?","#q-arcadi"]
     ],
     berkeley:[
-      ["TITAN and CITRIS at UC Berkeley launched cement-plant digital-twin research in September 2025. Prof. Costas Spanos is quoted in the announcement.","Berkeley announcement","https://vcresearch.berkeley.edu/news/citris-announces-partnership-titan-group"],
-      ["My TUM doctoral work covers transport and AI security. The BMW simulation let us evaluate decisions before testing them on site.","My TUM profile","https://www.mos.ed.tum.de/en/vvs/mitarbeiterinnen/ioannis-tzachristas/"],
-      ["I would like to explore collaboration with Prof. Spanos. A possible two-week Berkeley visit still needs a host, travel funding and approval.","Possible research visit","#q-berkeley"]
+      ["TITAN and Berkeley’s CITRIS are studying cement plants with digital twins.","Berkeley announcement","https://vcresearch.berkeley.edu/news/citris-announces-partnership-titan-group"],
+      ["My recording of the BMW robot simulation.","Watch on YouTube","https://www.youtube.com/watch?v=pbYvVkHYmPo","assets/watch/pbYvVkHYmPo.jpg","A presenter points at a projected robot-routing example during the recorded MAPF talk.","video"],
+      ["I’d like to explore a possible study with Prof. Costas Spanos on how a plant responds to an unreliable sensor.","My research question","#q-berkeley"]
     ],
     customer:[
       ["Every business unit had a customer app in 2025. Where push notifications were enabled, incoming calls fell 30%.","Annual report · p. 27",report+"29"],
-      ["At the SIXT Hackathon I designed an enterprise challenge where the correct answer depended on applying a business rule across tables.","Original SIXT challenge","https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md"],
-      ["For an order-status query, ask the commercial team for a worked example. Test that the answer respects both the business rule and customer access.","SIXT question","#q-sixt"]
+      ["The data challenge I designed for the SIXT hackathon.","Original challenge brief","https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md","assets/fit-sixt-challenge.webp","Original SIXT–TUM challenge diagram showing how teams apply business rules to company tables, submit answers and check accuracy."],
+      ["I’d ask sales what a customer needs to see when a delivery is late.","The SIXT example","#q-sixt"]
     ],
     adoption:[
       ["TITAN targets more than 5× portfolio ROI and at least two new GenAI solutions annually.","Annual report · p. 27",report+"29"],
-      ["With TUM and industry collaborators, I have supervised projects, compared methods and coached teams on testable tasks.","SIXT challenge","https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md"],
-      ["Measure one plant’s review time, source accuracy, permission failures and total cost. Agree with the plant owner what would justify a second site.","Rollout proposal","#q-pilot"]
+      ["With participants and fellow organizers at the SIXT hackathon.","The SIXT challenge","https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md","assets/sixt-team.jpg","Participants and organizers on stage together at SIXT Academy."],
+      ["Before expanding, I’d check the first team’s time saved, errors and running costs.","My proposed pilot","#q-pilot"]
     ]
   };
   const buttons=[...document.querySelectorAll(".fit-branch")],fitOrder=buttons.map(b=>b.dataset.fit);
@@ -97,15 +109,27 @@
   function selectBranch(key) {
     if(!fits[key])return;
     branch=key;
+    document.querySelector(".berkeley-callout").hidden=key!=="berkeley";
     for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.fit===key));
-    const labels=["TITAN reports","My related work","What I would test"];
-    $("fit-readout").replaceChildren(...fits[key].map(([copy,caption,href],i)=>{
+    const labels=["TITAN reports","My related work","Potential Next Year’s Plan"];
+    $("fit-readout").replaceChildren(...fits[key].map(([copy,caption,href,src,alt,format],i)=>{
       const item=make("article","fit-point");item.style.setProperty("--step",i);
-      item.append(make("h3","",labels[i]),make("p","",copy),anchor(caption,href));return item;
+      const heading=make("h3","",labels[i]);item.append(heading);
+      if(i===0)window.briefingOrgs.label(heading);
+      if(i===1)window.briefingOrgs.strip(heading,{production:"BMW",logistics:"BMW",reliability:"BMW",inventory:"NTUA",governance:"Huawei",berkeley:"BMW",customer:"SIXT",adoption:"SIXT"}[key]);
+      if(src){
+        const video=format==="video",figure=make("figure","fit-visual"),media=anchor("",video?href:src),img=make("img");
+        img.src=src;img.alt=alt;media.append(img,make("span","",video?"Play ↗":"Enlarge ⤢"));
+        media.setAttribute("aria-label",video?"Play the BMW MAPF recording on YouTube":"Enlarge image: "+copy);
+        if(!video)media.dataset.enlarge="Back to map";
+        figure.append(media,make("figcaption","",copy));item.append(figure);
+      }else item.append(make("p","",copy));
+      item.append(anchor(caption,href));return item;
     }));requestAnimationFrame(drawWires);
   }
   let current=core[0], queue=core, mode="question", ready=false, running=null,elapsed=0,began=0,pageLimit=9;
   let returnTo, closeTarget="#talk";
+  let cvReturn=null;
   const dlg=$("presentation-stage"), lib=$("question-library"), board=$("fit-workspace");
   const setHash=(hash,method="replaceState")=>{const u=new URL(location.href);u.searchParams.delete("demo");u.hash=hash;history[method](history.state,"",u);};
   const scroll=id=>{showPanel(id);requestAnimationFrame(()=>$(id)?.scrollIntoView({block:"start"}));};
@@ -124,6 +148,7 @@
   }
   function change(p,{moveClock=true}={}) {
     if(!p)return;
+    if(p.id!=="cv")cvReturn=null;
     current=p;ready=false;
     const timed=Number.isFinite(p.start);
     if(moveClock){if(timed){setTime(p.start);if(running)began=Date.now()-p.start*1000;}else pause();}
@@ -131,19 +156,39 @@
     if(extra)extra.remove();
     if(!timed){extra=new Option("Selected question · "+topic(p),p.id);extra.dataset.extra="true";picker.add(extra);}
     picker.value=p.id;
-    $("chapter-time").textContent=[timed?clockValue(p.start)+" – "+clockValue(p.end):"Question library",update(p)].filter(Boolean).join(" · ");
-    $("chapter-name").textContent=p.question;$("chapter-line").textContent=p.answer;
+    $("chapter-time").textContent=update(p)||topic(p);
+    $("chapter-name").textContent=p.question;$("chapter-line").textContent=answerFor(p);
     $("slide-image").src=p.preview;$("slide-image").alt="Slide "+p.slide+" · "+p.question;
     $("slide-open").href=pdf(p);setLinks(p);
     const index=queue.indexOf(p);$("talk-back").disabled=index<=0;$("talk-next").disabled=index<0||index>=queue.length-1;
     if(dlg.open)showMode(p.id==="titan-map"?"map":"question");
   }
   function step(delta){const next=queue[queue.indexOf(current)+delta];if(next){change(next);setHash((dlg.open?"present/":"q-")+next.id);}}
+  function renderCv(p,slot) {
+    const header=make("header","cv-heading");
+    header.append(make("p","stage-topic","Curriculum vitae"),make("h2","","Ioannis Tzachristas"));
+    const sections=make("div","cv-sections");
+    for(const section of p.cvSections){
+      const block=make("section");
+      const heading=make("h3","",section.title);block.append(heading);
+      window.briefingOrgs.strip(heading,section.title);
+      for(const line of section.lines)block.append(make("p","",line));
+      sections.append(block);
+    }
+    const links=make("div","stage-source");
+    links.append(anchor(p.linkLabel,p.url),anchor("CV slide in the PDF",pdf(p)));
+    slot.replaceChildren(header,sections,links);
+  }
   function renderQuestion() {
     const p=current,basePic=sourceImage(p),pic=window.PHOTO_DETAILS?.[basePic]||basePic,slot=$("stage-question"),copy=make("div","stage-copy");
-    slot.classList.toggle("question-only",!pic);
-    copy.append(make("p","stage-topic",[topic(p),update(p)].filter(Boolean).join(" · ")),make("h2","",p.question));
-    const answer=make("p","stage-answer",p.answer);answer.hidden=!ready;copy.append(answer);
+    slot.classList.toggle("cv-page",Boolean(p.cvSections));
+    slot.classList.toggle("question-only",!pic&&!p.cvSections);
+    if(p.cvSections){renderCv(p,slot);return;}
+    const topicLine=make("p","stage-topic",[topic(p),update(p)].filter(Boolean).join(" · "));
+    copy.append(topicLine,make("h2","",p.question));
+    window.briefingOrgs.label(topicLine);
+    if(!topicLine.querySelector(".org-mark"))window.briefingOrgs.strip(topicLine,p.topic+" "+p.question+" "+answerFor(p));
+    const answer=make("p","stage-answer",answerFor(p));answer.hidden=!ready;copy.append(answer);
     const sources=make("div","stage-source");sources.hidden=!ready;
     if(p.url)sources.append(anchor(p.linkLabel||"Original source",p.url));
     if(p.qr&&p.url){const qr=anchor("",p.url,"source-qr"),im=make("img");im.src="assets/questions/"+p.qr;im.alt="QR code for "+(p.linkLabel||"the original source");qr.append(im);sources.append(qr);}
@@ -152,8 +197,8 @@
     if(p.id==="berkeley"){
       const bridge=make("div","stage-bridge");
       for(const [label,people,line] of [
-        ["Confirmed partnership","TITAN and UC Berkeley’s CITRIS","Cement-plant digital-twin research."],
-        ["Possible collaboration","Ioannis and Prof. Costas Spanos","A research visit would require a host, funding and approval."]
+        ["Confirmed partnership","TITAN and UC Berkeley’s CITRIS","They’re studying how digital twins could improve plant operations and reliability."],
+        ["Possible collaboration","Ioannis and Prof. Costas Spanos","I’d need a host, funding and approval for a research visit."]
       ]){
         const item=make("div");
         item.append(make("span","",label),make("strong","",people),make("small","",line));bridge.append(item);
@@ -163,12 +208,9 @@
     copy.append(sources);slot.replaceChildren(copy);
     if(pic){
       const f=make("figure","stage-photo"),img=make("img"),expand=make("button","stage-expand");
-      const caption=p.id==="rebrain"?"At Rebrain Greece in Munich, I discussed the role with TITAN’s Talent Management Manager, Niki Koutsiviti.":p.caption;
+      const caption=p.id==="rebrain"?"I met TITAN’s team at Rebrain Greece in Munich and spoke with Niki Koutsiviti, Talent Management Manager, about this role.":p.caption;
       img.src=pic;img.alt=p.caption||topic(p);expand.type="button";expand.setAttribute("aria-label","Expand image: "+(p.caption||topic(p)));
-      expand.append(img,make("span","","Expand image ⤢"));expand.onclick=()=>{
-        $("photo-original-image").src=pic;$("photo-original-image").alt=img.alt;$("photo-original-caption").textContent=caption||"";
-        $("photo-original").href=pic;$("photo-viewer").showModal();$("photo-close").focus({preventScroll:true});
-      };
+      expand.append(img,make("span","","Expand image ⤢"));expand.onclick=()=>openImage(expand,img,caption,"Back to question");
       f.append(expand);if(caption)f.append(make("figcaption","",caption));slot.append(f);
     }
     $("stage-reveal").textContent=ready?"Hide answer":"Show answer";$("stage-reveal").setAttribute("aria-expanded",String(ready));
@@ -178,14 +220,17 @@
     $("stage-question").hidden=next!=="question";$("stage-map-view").hidden=next!=="map";$("stage-overview-view").hidden=next!=="overview";
     $("stage-map").setAttribute("aria-pressed",String(next==="map"));$("stage-overview").setAttribute("aria-pressed",String(next==="overview"));
     const idx=queue.indexOf(current);$("stage-prev").disabled=idx<=0;$("stage-next").disabled=idx>=queue.length-1;
-    $("stage-status").textContent=Number.isFinite(current.start)?"Interview · "+clockValue(current.start)+" / "+clockValue(routeSeconds):"Question "+(idx+1)+" of "+queue.length;
+    $("stage-status").textContent=next==="question"&&current.id==="cv"?"CV":Number.isFinite(current.start)?"Profile briefing · "+(core.indexOf(current)+1)+" / "+core.length:"Question "+(idx+1)+" of "+queue.length;
     const finalStop=next==="question"&&current===core.at(-1);
     $("stage-demo").hidden=!finalStop;$("stage-next").hidden=finalStop&&idx===queue.length-1;
-    $("stage-reveal").hidden=next==="overview";
+    const onCv=next==="question"&&current.id==="cv";
+    $("stage-cv").textContent=onCv?(cvReturn?"Return":"Briefing"):"CV";
+    $("stage-cv").setAttribute("aria-label",onCv?(cvReturn?"Return to previous view":"Start the briefing"):"Show my CV");
+    $("stage-reveal").hidden=next==="overview"||onCv;
     if(next==="map"){$("stage-map-slot").append(board);selectBranch(branch);$("stage-reveal").textContent="Next branch";$("stage-reveal").removeAttribute("aria-expanded");}
     if(next==="overview"){$("stage-library-slot").append(lib);renderList();$("question-search").focus({preventScroll:true});}
     if(next==="question")renderQuestion();
-    if(next!=="overview")$("stage-reveal").focus({preventScroll:true});
+    if(next!=="overview")$(onCv?"stage-cv":"stage-reveal").focus({preventScroll:true});
     dlg.scrollTop=0;
   }
   function openStage(next,opener) {
@@ -203,20 +248,29 @@
     }
     returnTo?.focus?.({preventScroll:true});
   }
+  let imageOpener=null;
+  function openImage(opener,img,caption,back,share=false){
+    imageOpener=opener;
+    $("photo-original-image").src=img.src;$("photo-original-image").alt=img.alt;
+    $("photo-original-caption").textContent=caption||"";$("photo-original").href=share?"https://jtzach.github.io/CV-for-Titan-group-AI-Architect/":img.src;
+    $("photo-original").textContent=share?"Open the profile briefing ↗":"Open full-size image ↗";$("photo-viewer").classList.toggle("sharing",share);
+    $("photo-close").textContent=back;$("photo-viewer").showModal();$("photo-close").focus({preventScroll:true});
+  }
   $("photo-close").onclick=()=>$("photo-viewer").close();
-  $("photo-viewer").addEventListener("close",()=>{if(dlg.open)document.querySelector(".stage-expand")?.focus({preventScroll:true});});
+  $("photo-viewer").addEventListener("close",()=>{imageOpener?.focus({preventScroll:true});imageOpener=null;});
   dlg.addEventListener("cancel",event=>{event.preventDefault();leave();});
-  function reveal(){if(mode==="map"){selectBranch(fitOrder[(fitOrder.indexOf(branch)+1)%fitOrder.length]);}else if(mode==="question"){ready=!ready;renderQuestion();}}
+  function reveal(){if(mode==="map"){selectBranch(fitOrder[(fitOrder.indexOf(branch)+1)%fitOrder.length]);}else if(mode==="question"&&current.id!=="cv"){ready=!ready;renderQuestion();}}
   function startPlay(){if(running){pause();return;}queue=core;if(!Number.isFinite(current.start)||elapsed>=routeSeconds)change(core[0]);began=Date.now()-elapsed*1000;$("talk-play").textContent="Pause";running=setInterval(()=>{const t=Math.min(routeSeconds,Math.floor((Date.now()-began)/1000)),p=core.findLast(c=>c.start<=t);setTime(t);if(p&&p!==current){change(p,{moveClock:false});setHash((dlg.open?"present/":"q-")+p.id);}if(t===routeSeconds)pause();},200);}
   const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   function filtered(){const kind=$("question-kind").value,parts=normalized($("question-search").value).split(/\s+/).filter(Boolean);
-    return pages.filter(p=>{const tags=[topic(p),p.topic,p.question,p.answer,p.id,projects.get(p.id),window.PORTFOLIO?.projects.find(x=>x.id===projects.get(p.id))?.partners?.join(" ")];
+    return pages.filter(p=>{const tags=[topic(p),p.topic,p.question,p.answer,spokenAnswers[p.id],p.id,projects.get(p.id),window.PORTFOLIO?.projects.find(x=>x.id===projects.get(p.id))?.partners?.join(" ")];
       return (!kind||kind==="route"&&Number.isFinite(p.start)||kind==="project"&&isProject(p)||kind==="event"&&isEvent(p)||kind==="topic"&&!isProject(p)&&!isEvent(p))&&parts.every(t=>normalized(tags.join(" ")).includes(t));});
   }
   function renderList(){const all=filtered(),list=$("question-results");list.replaceChildren(...all.slice(0,pageLimit).map(p=>{const a=anchor("","#q-"+p.id,"q-choice");a.dataset.q=p.id;
     const thumb=make("img","q-thumbnail");thumb.loading="lazy";thumb.decoding="async";thumb.width=104;thumb.height=68;thumb.alt="";thumb.src=sourceImage(p)||p.preview;
     const label=make("div","q-label"),meta=[topic(p),update(p)].filter(Boolean).join(" · ");
-    label.append(make("span","",meta),make("strong","",p.question));a.append(thumb,label);return a;}));
+    const subject=make("span","",meta);window.briefingOrgs.label(subject);
+    label.append(subject,make("strong","",p.question));a.append(thumb,label);return a;}));
     $("question-count").textContent=all.length?Math.min(all.length,pageLimit)+" of "+all.length+" questions":"No matching questions.";$("questions-more").hidden=pageLimit>=all.length;}
   function choose(p,stage=false,fromLibrary=false){if(!p)return;queue=fromLibrary?filtered():Number.isFinite(p.start)?core:pages;if(!queue.includes(p))queue=pages;
     change(p);setHash((stage?"present/":"q-")+p.id,"pushState");if(stage)openStage(p.id==="titan-map"?"map":"question");else scroll("talk");}
@@ -234,23 +288,33 @@
     else if($(hash)&&($(hash).matches("[data-resource-panel]")||$(hash).closest("[data-resource-panel]"))){requestAnimationFrame(()=>$(hash).scrollIntoView({block:"start"}));}
     if(dlg.open)leave();
   }
-  core.forEach(p=>$("chapter-picker").add(new Option(clockValue(p.start)+" · "+p.question,p.id)));
-  $("talk-title").textContent="The "+routeMinutes+"-minute interview";
-  const shortTopics={rebrain:"Rebrain Greece","titan-map":"TITAN’s plan",mapf:"BMW · Robotics",retrofit:"BMW · Forecasting",arcadi:"Huawei · Security",sixt:"SIXT · Enterprise data",berkeley:"UC Berkeley",pilot:"TITAN · Pilot proposal"};
+  core.forEach(p=>$("chapter-picker").add(new Option(p.question,p.id)));
+  const shortTopics={rebrain:"Rebrain Greece","titan-map":"TITAN · Operations",mapf:"BMW · Robotics",retrofit:"BMW · Forecasting",arcadi:"Huawei · Security",sixt:"SIXT · Enterprise data",berkeley:"UC Berkeley",pilot:"TITAN · Pilot proposal"};
   const shortQuestions={rebrain:"Why TITAN?","titan-map":"Where do I fit?",mapf:"Which robot moves first?",retrofit:"Which model predicts retrofits?",arcadi:"What can an agent access?",sixt:"How does AI apply a business rule?",berkeley:"Why use a digital twin?",pilot:"What should TITAN pilot?"};
   for(const p of core){
     const a=anchor("","#present/"+p.id,"route-card");a.dataset.present="question";
     const pic=make("img");pic.loading="lazy";pic.decoding="async";pic.alt="";pic.src=sourceImage(p)||p.preview;
-    const card=make("div");card.append(make("span","",clockValue(p.start)+" · "+(shortTopics[p.id]||topic(p))),make("strong","",shortQuestions[p.id]||p.question));
+    const card=make("div"),subject=make("span","",shortTopics[p.id]||topic(p));window.briefingOrgs.label(subject);
+    card.append(subject,make("strong","",shortQuestions[p.id]||p.question));
     a.append(pic,card);$("route-cards").append(a);
   }
   for(const a of document.querySelectorAll(".demo-handoff"))a.href=demo.url;
   for(const cue of demo.steps||[])$("demo-steps").append(make("li","",clockValue(cue.start)+"–"+clockValue(cue.end)+" · "+cue.label));
-  document.querySelectorAll(".agenda-part small")[0].textContent=routeMinutes+" min · Interview";
-  document.querySelectorAll(".agenda-part small")[1].textContent=Math.round(demo.duration/60)+" min · Live demonstration";
   $("chapter-picker").addEventListener("change",()=>choose(byId.get($("chapter-picker").value)));
   $("talk-back").onclick=()=>step(-1);$("talk-next").onclick=()=>step(1);$("talk-play").onclick=startPlay;$("talk-reset").onclick=()=>{pause();queue=core;change(core[0]);pause();setHash("q-"+current.id);};
   $("stage-prev").onclick=()=>step(-1);$("stage-next").onclick=()=>step(1);$("stage-reveal").onclick=reveal;$("stage-close").onclick=leave;
+  $("stage-cv").onclick=()=>{
+    if(current.id==="cv"&&mode==="question"){
+      const back=cvReturn;
+      if(!back){choose(core[0],true);return;}
+      queue=back.queue;change(back.page,{moveClock:false});ready=back.ready;
+      setHash("present/"+current.id);showMode(back.mode);
+      if(back.running)startPlay();
+      return;
+    }
+    cvReturn={page:current,queue,mode,ready,running:Boolean(running)};
+    queue=pages;change(byId.get("cv"));setHash("present/cv");showMode("question");
+  };
   $("stage-map").onclick=()=>showMode(mode==="map"?"question":"map");$("stage-overview").onclick=()=>showMode(mode==="overview"?"question":"overview");
   $("stage-fullscreen").hidden=!document.documentElement.requestFullscreen;$("stage-fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$("stage-fullscreen").hidden=true;}};
   document.addEventListener("fullscreenchange",()=>{$("stage-fullscreen").textContent=document.fullscreenElement?"Window view":"Full screen";});
@@ -260,7 +324,9 @@
     else if(event.key==="Home"&&mode!=="overview"){event.preventDefault();showMode("overview");}
   });
   document.addEventListener("click",event=>{const a=event.target.closest("a");if(!a||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    if(a.dataset.present){event.preventDefault();const wantsMap=a.dataset.present==="map";if(a.hash.startsWith("#present/")){queue=core;change(byId.get(a.hash.slice(9)));}setHash("present/"+current.id,"pushState");openStage(wantsMap||current.id==="titan-map"?"map":"question",a);}
+    if(a.classList.contains("briefing-code")){event.preventDefault();openImage(a,a.querySelector("img"),"Scan to open my profile briefing.","Return",true);}
+    else if(a.dataset.enlarge){event.preventDefault();const img=a.querySelector("img");openImage(a,img,a.closest("figure").querySelector("figcaption")?.textContent,a.dataset.enlarge);}
+    else if(a.dataset.present){event.preventDefault();const wantsMap=a.dataset.present==="map";if(a.hash.startsWith("#present/")){queue=core;change(byId.get(a.hash.slice(9)));}setHash("present/"+current.id,"pushState");openStage(wantsMap||current.id==="titan-map"?"map":"question",a);}
     else if(a.dataset.q){event.preventDefault();choose(byId.get(a.dataset.q),dlg.open,true);}
     else if(dlg.open&&a.hash.startsWith("#q-")&&a.getAttribute("href").startsWith("#")){event.preventDefault();choose(byId.get(a.hash.slice(3)),true);}
     else if(dlg.open&&a.hash.startsWith("#fit-")&&a.getAttribute("href").startsWith("#")){event.preventDefault();selectBranch(a.hash.slice(5));}

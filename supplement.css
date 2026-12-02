@@ -1,6 +1,12 @@
 .brief-band{border-top:1px solid var(--rule);background:#f0f3ed}
 .brief-band .heading-row{align-items:flex-end}
 .brief-band .aside-copy{max-width:39ch}
+.brief-figure{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,55px);margin:0}
+.brief-figure>a,.fit-visual>a{position:relative;display:block;background:white;cursor:zoom-in}
+.brief-figure img,.fit-visual img{display:block;width:100%;height:auto;object-fit:contain}
+.brief-figure>a>span,.fit-visual>a>span{position:absolute;bottom:.4rem;right:.4rem;background:#173c36e8;color:white;border-radius:3px;padding:.19rem .45rem;font-size:.74rem;line-height:1.28}
+.brief-figure h3{margin:0;font:400 clamp(1.45rem,2.7vw,2.35rem)/1.12 Georgia,serif;color:var(--ink)}.brief-figure p{margin:.65rem 0 .85rem}
+@media(max-width:680px){.brief-figure{grid-template-columns:1fr;gap:.8rem}}
 .talk-followup,.brief-refs{display:flex;flex-wrap:wrap;column-gap:1.35rem;row-gap:.5rem}
 .talk-followup{margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--rule)}
 .brief-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin-top:1.8rem}

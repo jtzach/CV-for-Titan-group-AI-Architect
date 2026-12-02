@@ -35,6 +35,7 @@
   byId("mapf-source").href = lab.source;
   byId("mapf-source").textContent = lab.sourceLabel;
   const modal = byId("mapf-dialog");
+  modal.querySelector(".dialog-bar").insertBefore(document.querySelector(".sitebar .briefing-code").cloneNode(true),byId("close-mapf"));
   if (typeof modal.showModal === "function") {
     const launch = byId("mapf-inline");
     launch.hidden = false;
@@ -64,6 +65,7 @@
       screen.replaceChildren(frame);frame.focus();
     });
     screen.replaceChildren(poster);byId("video-name").textContent=item.title;byId("video-context").textContent=item.context;byId("video-youtube").href=item.url;
+    window.briefingOrgs.label(byId("video-name"));
     for (const choice of choices.children) choice.setAttribute("aria-pressed",String(Number(choice.dataset.index)===index));
   }
   media.videos.forEach((item,index)=>{
@@ -106,6 +108,7 @@
       const projectId = questionIds.length === 1 && projectQuestions.get(questionIds[0]);
       const date = projectId ? (window.projectUpdateLabel?.(projectId)||"") : row.date;
       info.append(el("h3","",row.title),el("p","", [date,row.place].filter(Boolean).join(" · ")));
+      window.briefingOrgs.label(info.querySelector("h3"));
       for (const [i,id] of questionIds.entries()) refs.append(link(questionIds.length>1 ? "Question "+(i+1) : "Interview question","#q-"+id));
       for (const [label,href] of eventLinks(row)) refs.append(link(label,href));
       item.append(info,refs); target.append(item);

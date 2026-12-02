@@ -12,7 +12,7 @@ window.INTERVIEW_MEDIA = {
   videos: [
     {
       title: "LLMs for Multi-Agent Path Finding",
-      context: "My presentation of the BMW collaboration on planning routes for multiple robots.",
+      context: "In our BMW study, the model suggests which robot should go first. In the recording you can see the routes the planner finds.",
       url: "https://www.youtube.com/watch?v=pbYvVkHYmPo",
       image: "assets/watch/pbYvVkHYmPo.jpg",
       alt: "Original thumbnail from Ioannis Tzachristas’s BMW multi-agent path-finding video."
@@ -33,7 +33,7 @@ window.INTERVIEW_MEDIA = {
     },
     {
       title: "Can language models reproduce travel choices?",
-      context: "My video introduction to our LLM-PDM journal paper.",
+      context: "Here I explain how we gave a model different traveller profiles and compared its choices with survey responses.",
       url: "https://www.youtube.com/watch?v=SD6aj5t5nuY",
       image: "assets/watch/SD6aj5t5nuY.jpg",
       alt: "A slide from the LLM-PDM recording shows how personas generate travel-survey responses."

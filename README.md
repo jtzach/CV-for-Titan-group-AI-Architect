@@ -1,10 +1,10 @@
 # Ioannis Tzachristas · TITAN Group AI Architect
 
-[Start the 10-minute interview](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#present/rebrain) · [Explore the TITAN fit map](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#present/titan-map) · [Website](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/)
+[Open my profile briefing](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#present/rebrain) · [TITAN fit map](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#present/titan-map) · [My CV](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#present/cv) · [Website](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/)
 
-Browse the [project map](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#projects) or [project timeline](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#timeline), try the [BMW MAPF Lab](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#mapf), or open the [10-minute interview](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#talk).
+Browse the [project map](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#projects), [project timeline](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#timeline) or [slides](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#talk).
 
-After the interview, open the [original MAPF Lab](https://jtzach.github.io/LLMs4MAPF/) and choose **Start demo** for the separate ten-minute simulation. The [Videos section](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#videos) opens with the BMW MAPF recording.
+Open the [BMW MAPF Lab](https://jtzach.github.io/LLMs4MAPF/) and choose **Start demo**, or [watch the recording](https://jtzach.github.io/CV-for-Titan-group-AI-Architect/#videos).
 
 ## Application documents
 

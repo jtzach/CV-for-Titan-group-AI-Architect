@@ -198,7 +198,8 @@
       const node = projectLink(project);
       const month = element("small", "pm-related-copy");
       month.append(compactUpdate(project));
-      node.append(thumbnail(project), element("span", "pm-node-title", project.title), month);
+      const title=element("span", "pm-node-title", project.title);
+      window.briefingOrgs.label(title);node.append(thumbnail(project),title,month);
       nodes.append(node);
     }
     const lines = document.createElementNS(svgNS, "svg");
@@ -241,6 +242,7 @@
     node.classList.add("pm-time-node");
     const name = element("span","pm-time-name");
     name.append(element("strong", "", project.title), element("span", "", byCluster.get(project.cluster).label));
+    window.briefingOrgs.label(name.querySelector("strong"));
     node.append(thumbnail(project), name);
     row.append(node, updateEvidence(project));
     return row;
@@ -298,7 +300,9 @@
   const closeButton = element("button", "pm-close", "Close");
   closeButton.type = "button";
   const detail = element("div", "pm-detail");
-  dialog.append(closeButton, detail);
+  const tools=element("div","project-tools");
+  tools.append(document.querySelector(".sitebar .briefing-code").cloneNode(true),closeButton);
+  dialog.append(tools, detail);
   mount.append(dialog);
   let opener = null;
   let current = null;
@@ -328,6 +332,7 @@
     dialog.style.setProperty("--pm-tone", tones.get(project.cluster));
     const content = element("div", "pm-detail-body");
     const context = element("p", "pm-detail-area", cluster.label);
+    window.briefingOrgs.strip(context,project.partners.join(" "));
     const title = element("h3", "pm-detail-title", project.fullTitle || project.title);
     title.id = "pm-detail-title";
     title.tabIndex = -1;
